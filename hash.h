@@ -4,6 +4,7 @@
 #include <iostream>
 #include <cmath>
 #include <random>
+#include <string>
 #include <chrono>
 
 typedef std::size_t HASH_INDEX_T;
@@ -20,14 +21,42 @@ struct MyStringHash {
     HASH_INDEX_T operator()(const std::string& k) const
     {
         // Add your code here
+        unsigned long long w[5] = {0,0,0,0,0};
+        std::size_t = k.size();
 
+        for(int i = 4; i >= 0 && end>0; --i){
+          std::size_t start = 0;
+          if(end > 6){
+            start = end-6;
+          }
 
+          for(std::size_t j = start; j<end; ++j){
+            w[i] = w[i] * 36 + letterDigitToNumber(k[j]);
+          }
+          end = start; 
+        }
+
+        unsigned long long hash = 0;
+        for(int i = 0; i < 5; ++i){
+          hash += static_cast<unsigned long long>(rValues[i]) * w[i];
+        }
+
+        return static_cast<HASH_INDEX_T >(hash);
     }
 
     // A likely helper function is to convert a-z,0-9 to an integral value 0-35
     HASH_INDEX_T letterDigitToNumber(char letter) const
     {
         // Add code here or delete this helper function if you do not want it
+        if(letter > = 'A' && letter <= 'Z'){
+          letter - letter - 'A' + 'a';
+        }
+
+        if(letter >= 'a' && letter <= 'z'){
+          return letter - 'a';
+        }
+
+        return letter 0 - '0' + 26;
 
     }
 
